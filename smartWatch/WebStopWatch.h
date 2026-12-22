@@ -9,13 +9,43 @@ const char WEB_STOPWATCH[] = R"HTML(
 
     <h1>Stopwatch</h1>
 
-    <p><a href="/stopwatch/start">Start</a></p>
+    <p>
+        <button onclick="sendCommand('start')">Start</button>
+    </p>
 
-    <p><a href="/stopwatch/stop">Stop</a></p>
+    <p>
+        <button onclick="sendCommand('stop')">Stop</button>
+    </p>
 
-    <p><a href="/stopwatch/reset">Reset</a></p>
+    <p>
+        <button onclick="sendCommand('reset')">Reset</button>
+    </p>
+
+    <p id="status"></p>
 
     <p><a href="/menu">Back to menu</a></p>
+
+    <script>
+        async function sendCommand(action) {
+
+            try {
+                const response = await fetch(
+                    "/stopwatch/" + action,
+                    {
+                        method: "POST"
+                    }
+                );
+
+                const message = await response.text();
+
+                document.getElementById("status").innerText = message;
+            }
+            catch (error) {
+                document.getElementById("status").innerText =
+                    "Connection error!";
+            }
+        }
+    </script>
 
 </body>
 </html>

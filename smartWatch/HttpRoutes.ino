@@ -1,12 +1,12 @@
 void proceseazaCerere(const String &requestLine) {
 
-    if (requestLine.startsWith("GET /connect?")) {
+    if (requestLine.startsWith("POST /connect?")) {
 
         int ore, minute, secunde;
 
         int rezultat = sscanf(
             requestLine.c_str(),
-            "GET /connect?h=%d&m=%d&s=%d",
+            "POST /connect?h=%d&m=%d&s=%d",
             &ore, &minute, &secunde
         );
 
@@ -35,7 +35,13 @@ void proceseazaCerere(const String &requestLine) {
 
     else if (!ceasSincronizat) {
 
-        trimiteRaspuns("200 OK", "text/html", WEB_PAGE);
+        if (requestLine.startsWith("POST ")) {
+            trimiteRaspuns("409 Conflict",
+                           "text/plain", "Connect first");
+        }
+        else {
+            trimiteRaspuns("200 OK", "text/html", WEB_PAGE);
+        }
     }
 
     else if (requestLine.startsWith("GET /menu ")) {
@@ -43,45 +49,50 @@ void proceseazaCerere(const String &requestLine) {
         trimiteRaspuns("200 OK", "text/html", WEB_MENU);
     }
 
-    else if (requestLine.startsWith("GET /clock ")) {
+    else if (requestLine.startsWith("POST /clock/select ")) {
 
         modAfisare = CEAS_DIGITAL;
 
-        trimiteRaspuns("200 OK", "text/html", WEB_MENU);
+        trimiteRaspuns("200 OK", "text/plain", "Clock selected");
     }
 
     else if (requestLine.startsWith("GET /stopwatch ")) {
 
-        modAfisare = CRONOMETRU;
-
         trimiteRaspuns("200 OK", "text/html", WEB_STOPWATCH);
     }
 
-    else if (requestLine.startsWith("GET /stopwatch/start ")) {
+    else if (requestLine.startsWith("POST /stopwatch/select ")) {
+
+        modAfisare = CRONOMETRU;
+
+        trimiteRaspuns("200 OK", "text/plain", "Stopwatch selected");
+    }
+
+    else if (requestLine.startsWith("POST /stopwatch/start ")) {
 
         modAfisare = CRONOMETRU;
 
         startStopwatch();
 
-        trimiteRaspuns("200 OK", "text/html", WEB_STOPWATCH);
+        trimiteRaspuns("200 OK", "text/plain", "Started");
     }
 
-    else if (requestLine.startsWith("GET /stopwatch/stop ")) {
+    else if (requestLine.startsWith("POST /stopwatch/stop ")) {
 
         modAfisare = CRONOMETRU;
 
         stopStopwatch();
 
-        trimiteRaspuns("200 OK", "text/html", WEB_STOPWATCH);
+        trimiteRaspuns("200 OK", "text/plain", "Stopped");
     }
 
-    else if (requestLine.startsWith("GET /stopwatch/reset ")) {
+    else if (requestLine.startsWith("POST /stopwatch/reset ")) {
 
         modAfisare = CRONOMETRU;
 
         resetStopwatch();
 
-        trimiteRaspuns("200 OK", "text/html", WEB_STOPWATCH);
+        trimiteRaspuns("200 OK", "text/plain", "Reset");
     }
 
     else {

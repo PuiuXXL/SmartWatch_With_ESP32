@@ -15,6 +15,7 @@ const char WEB_PAGE[] = R"HTML(
 
     <script>
         async function connectWatch() {
+
             const now = new Date();
 
             const h = now.getHours();
@@ -23,16 +24,22 @@ const char WEB_PAGE[] = R"HTML(
 
             try {
                 const response = await fetch(
-                    "/connect?h=" + h + "&m=" + m + "&s=" + s
+                    "/connect?h=" + h + "&m=" + m + "&s=" + s,
+                    {
+                        method: "POST"
+                    }
                 );
+
+                const message = await response.text();
 
                 if (response.ok) {
                     window.location.href = "/menu";
-                } else {
-                    document.getElementById("status").innerText =
-                        "Connection failed!";
                 }
-            } catch (error) {
+                else {
+                    document.getElementById("status").innerText = message;
+                }
+            }
+            catch (error) {
                 document.getElementById("status").innerText =
                     "Connection error!";
             }
