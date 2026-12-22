@@ -5,6 +5,10 @@
 #include "WebPage.h"
 #include "WebStopWatch.h"
 #include "WebMenu.h"
+#include "WebTimer.h"
+#include <math.h>
+#include "WebDashboard.h"
+
 
 #define TFT_CS  10
 #define TFT_DC  9
@@ -54,8 +58,13 @@ void handleDisplay(bool secundaNoua){
         case CRONOMETRU:
             displayStopwatch(modSchimbat);
             break;
+        
+        case TEMPORIZATOR:
+            afisareTemporizator(modSchimbat);
+            break;
 
         case DASHBOARD:
+            afisareDashboard(modSchimbat);
             break;
 
         case VIDEO_PLAYER:
@@ -76,6 +85,7 @@ void setup() {
 void loop() {
     bool secundaNoua = actualizareCeas();
     handleClient();
+    actualizareTemporizator();
     handleDisplay(secundaNoua);
 
 
