@@ -6,6 +6,7 @@ const char WEB_PAGE[] = R"HTML(
     <title>SmartWatch</title>
 </head>
 <body>
+
     <h1>SmartWatch</h1>
 
     <button onclick="connectWatch()">Connect</button>
@@ -22,20 +23,22 @@ const char WEB_PAGE[] = R"HTML(
 
             try {
                 const response = await fetch(
-                    `/connect?h=${h}&m=${m}&s=${s}`
+                    "/connect?h=" + h + "&m=" + m + "&s=" + s
                 );
 
-                if (!response.ok)
-                    throw new Error();
-
-                document.getElementById("status").innerText =
-                    "Connected! Clock synchronized.";
+                if (response.ok) {
+                    window.location.href = "/menu";
+                } else {
+                    document.getElementById("status").innerText =
+                        "Connection failed!";
+                }
             } catch (error) {
                 document.getElementById("status").innerText =
-                    "Connection failed.";
+                    "Connection error!";
             }
         }
     </script>
+
 </body>
 </html>
 )HTML";

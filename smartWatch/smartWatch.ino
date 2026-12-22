@@ -3,6 +3,8 @@
 #include <Adafruit_GC9A01A.h>
 #include <WiFi.h>
 #include "WebPage.h"
+#include "WebStopWatch.h"
+#include "WebMenu.h"
 
 #define TFT_CS  10
 #define TFT_DC  9
@@ -18,7 +20,8 @@ Adafruit_GC9A01A display(TFT_CS, TFT_DC, TFT_RST);
 enum {
     CONECTARE,
     CEAS_DIGITAL,
-    CEAS_ANALOGIC,
+    CRONOMETRU,
+    TEMPORIZATOR,
     DASHBOARD,
     VIDEO_PLAYER,
     GAME
@@ -48,7 +51,8 @@ void handleDisplay(bool secundaNoua){
             }
             break;
 
-        case CEAS_ANALOGIC:
+        case CRONOMETRU:
+            displayStopwatch(modSchimbat);
             break;
 
         case DASHBOARD:
