@@ -2,6 +2,7 @@
 #include <Adafruit_GFX.h>
 #include <Adafruit_GC9A01A.h>
 #include <WiFi.h>
+#include "WebPage.h"
 
 #define TFT_CS  10
 #define TFT_DC  9
@@ -9,7 +10,57 @@
 #define TFT_SCL 12
 #define TFT_SDA 11
 
+const char *SSID = "SmartWatch";
+const char *PASS = "12345678";
+
 Adafruit_GC9A01A display(TFT_CS, TFT_DC, TFT_RST);
+
+enum {
+    CONECTARE,
+    CEAS_DIGITAL,
+    CEAS_ANALOGIC,
+    DASHBOARD,
+    VIDEO_PLAYER,
+    GAME
+};
+
+int modAfisare = CONECTARE;
+int modAnterior = -1;
+
+void handleDisplay(bool secundaNoua){
+    bool modSchimbat = modAfisare != modAnterior;
+
+    if(modSchimbat){
+        display.fillScreen(GC9A01A_BLACK);
+        modAnterior = modAfisare;
+    }
+
+    switch(modAfisare){
+        case CONECTARE:
+            if(modSchimbat){
+                afisareConectare();
+            }
+            break;
+
+        case CEAS_DIGITAL:
+            if(modSchimbat || secundaNoua){
+                afisareCeas();
+            }
+            break;
+
+        case CEAS_ANALOGIC:
+            break;
+
+        case DASHBOARD:
+            break;
+
+        case VIDEO_PLAYER:
+            break;
+
+        case GAME:
+            break;
+    }
+}
 
 void setup() {
     initDisplay();
@@ -19,6 +70,11 @@ void setup() {
 }
 
 void loop() {
-    actualizareCeas();
+    bool secundaNoua = actualizareCeas();
     handleClient();
+    handleDisplay(secundaNoua);
+
+
+    // actualizareCeas();
+    // handleClient();
 }
