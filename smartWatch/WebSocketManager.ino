@@ -49,7 +49,7 @@ void webSocketEvent(uint8_t num,
                 return;
             }
 
-            if (length == 0 || length > 2)
+            if (length == 0 || length > 3)
                 return;
 
             int valoare = 0;
@@ -66,7 +66,7 @@ void webSocketEvent(uint8_t num,
                           (payload[i] - '0');
             }
 
-            if (valoare >= 0 && valoare <= 15) {
+            if (valoare >= 0 && valoare <= 255) {
 
                 setGameInput(valoare);
             }

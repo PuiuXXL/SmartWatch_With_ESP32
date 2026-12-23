@@ -10,7 +10,13 @@
 #include "WebDashboard.h"
 #include <WebSocketsServer.h>
 #include "WebGame.h"
-
+#include <FS.h>
+#include <LittleFS.h>
+#include <doomgeneric.h>
+#include <doomgeneric_fs.h>
+#include <DoomGlue.h>
+#include "DoomDisplayAdapter.h"
+#include "DoomInputAdapter.h"
 
 #define TFT_CS  10
 #define TFT_DC  9
@@ -40,6 +46,10 @@ void handleDisplay(bool secundaNoua){
     bool modSchimbat = modAfisare != modAnterior;
 
     if(modSchimbat){
+        if(modAnterior == GAME){
+            stopGame();
+        }
+
         display.fillScreen(GC9A01A_BLACK);
         modAnterior = modAfisare;
     }
@@ -73,7 +83,7 @@ void handleDisplay(bool secundaNoua){
             break;
 
         case GAME:
-            afisareGameTest(modSchimbat);
+            handleGame(modSchimbat);
             break;
     }
 }
