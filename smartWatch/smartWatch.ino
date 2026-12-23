@@ -8,6 +8,8 @@
 #include "WebTimer.h"
 #include <math.h>
 #include "WebDashboard.h"
+#include <WebSocketsServer.h>
+#include "WebGame.h"
 
 
 #define TFT_CS  10
@@ -71,6 +73,7 @@ void handleDisplay(bool secundaNoua){
             break;
 
         case GAME:
+            afisareGameTest(modSchimbat);
             break;
     }
 }
@@ -79,12 +82,14 @@ void setup() {
     initDisplay();
     initClock();
     initWiFi();
+    initWebSocket();
     //showMemoryInfo();
 }
 
 void loop() {
     bool secundaNoua = actualizareCeas();
     handleClient();
+    handleWebSocket();
     actualizareTemporizator();
     handleDisplay(secundaNoua);
 

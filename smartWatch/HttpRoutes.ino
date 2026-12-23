@@ -161,20 +161,20 @@ void proceseazaCerere(const String &requestLine) {
                    "text/plain", "Reset");
   }
 
-    else if (requestLine.startsWith("GET /dashboard ")) {
+  else if (requestLine.startsWith("GET /dashboard ")) {
 
     trimiteRaspuns("200 OK", "text/html", WEB_DASHBOARD);
-}
+  }
 
-else if (requestLine.startsWith("POST /dashboard/select ")) {
+  else if (requestLine.startsWith("POST /dashboard/select ")) {
 
     modAfisare = DASHBOARD;
 
     trimiteRaspuns("200 OK",
                    "text/plain", "Dashboard selected");
-}
+  }
 
-else if (requestLine.startsWith("GET /dashboard/data ")) {
+  else if (requestLine.startsWith("GET /dashboard/data ")) {
 
     char buffer[384];
 
@@ -182,7 +182,27 @@ else if (requestLine.startsWith("GET /dashboard/data ")) {
 
     trimiteRaspuns("200 OK",
                    "application/json", buffer);
-}
+  }
+
+  else if (requestLine.startsWith("GET /game ")) {
+
+    trimiteRaspuns("200 OK", "text/html", WEB_GAME);
+  }
+
+  else if (requestLine.startsWith("POST /game/select ")) {
+
+    modAfisare = GAME;
+
+    trimiteRaspuns("200 OK", "text/plain", "Game selected");
+  }
+
+  else if (requestLine.startsWith("POST /game/exit ")) {
+
+    modAfisare = CEAS_DIGITAL;
+
+    trimiteRaspuns("200 OK", "text/plain", "Game closed");
+  }
+
   else {
 
     trimiteRaspuns("404 Not Found",

@@ -35,7 +35,11 @@ const char WEB_MENU[] = R"HTML(
 
     <p><button disabled>Video Player</button></p>
 
-    <p><button disabled>Game</button></p>
+    <p>
+        <button onClick="selectMode('game')">
+            Game
+        </button>
+    </p>
 
     <p id="status"></p>
 
@@ -54,7 +58,7 @@ const char WEB_MENU[] = R"HTML(
 
                 document.getElementById("status").innerText = message;
 
-                if (response.ok &&  (mode === "stopwatch" || mode === "timer" || mode == "dashboard")) {
+                if (response.ok &&  (mode === "stopwatch" || mode === "timer" || mode === "dashboard" || mode === "game")) {
                     window.location.href = "/" + mode;
                 }
             }
